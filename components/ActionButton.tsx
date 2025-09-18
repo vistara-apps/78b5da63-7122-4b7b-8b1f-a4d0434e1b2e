@@ -12,6 +12,7 @@ interface ActionButtonProps {
   children: React.ReactNode;
   className?: string;
   icon?: React.ReactNode;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 export function ActionButton({
@@ -22,7 +23,8 @@ export function ActionButton({
   onClick,
   children,
   className = '',
-  icon
+  icon,
+  type = 'button'
 }: ActionButtonProps) {
   const baseClasses = 'font-semibold rounded-lg transition-all duration-200 flex items-center justify-center space-x-2';
   
@@ -42,6 +44,7 @@ export function ActionButton({
 
   return (
     <motion.button
+      type={type}
       className={`
         ${baseClasses}
         ${variantClasses[variant]}

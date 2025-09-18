@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useMiniKit } from '@coinbase/minikit';
+// import { useAccount } from 'wagmi';
 import { Plus, Settings, Trophy, Target } from 'lucide-react';
 
 import { SavingsGoal, Achievement, SavingRule, Transaction } from '@/lib/types';
@@ -16,7 +16,8 @@ import { ActionButton } from '@/components/ActionButton';
 import { SavingRuleConfig } from '@/components/SavingRuleConfig';
 
 export default function HomePage() {
-  const { user } = useMiniKit();
+  // const { address } = useAccount();
+  const address = '0x1234567890123456789012345678901234567890'; // Demo address
   
   // State management
   const [goals, setGoals] = useState<SavingsGoal[]>([]);
@@ -33,7 +34,7 @@ export default function HomePage() {
     const sampleGoals: SavingsGoal[] = [
       {
         goalId: generateId(),
-        userId: user?.fid?.toString() || 'demo',
+        userId: address || 'demo',
         name: 'Vacation',
         targetAmount: 2000,
         currentAmount: 750,
@@ -43,7 +44,7 @@ export default function HomePage() {
       },
       {
         goalId: generateId(),
-        userId: user?.fid?.toString() || 'demo',
+        userId: address || 'demo',
         name: 'Emergency Fund',
         targetAmount: 5000,
         currentAmount: 3200,
@@ -53,7 +54,7 @@ export default function HomePage() {
       },
       {
         goalId: generateId(),
-        userId: user?.fid?.toString() || 'demo',
+        userId: address || 'demo',
         name: 'New Laptop',
         targetAmount: 1500,
         currentAmount: 1500,
@@ -66,7 +67,7 @@ export default function HomePage() {
     const sampleAchievements: Achievement[] = [
       {
         achievementId: generateId(),
-        userId: user?.fid?.toString() || 'demo',
+        userId: address || 'demo',
         name: ACHIEVEMENT_TYPES.FIRST_GOAL.name,
         description: ACHIEVEMENT_TYPES.FIRST_GOAL.description,
         dateEarned: new Date(),
@@ -75,7 +76,7 @@ export default function HomePage() {
       },
       {
         achievementId: generateId(),
-        userId: user?.fid?.toString() || 'demo',
+        userId: address || 'demo',
         name: ACHIEVEMENT_TYPES.STREAK_5.name,
         description: ACHIEVEMENT_TYPES.STREAK_5.description,
         dateEarned: new Date(),
@@ -87,7 +88,7 @@ export default function HomePage() {
     setGoals(sampleGoals);
     setAchievements(sampleAchievements);
     setSelectedGoal(sampleGoals[0]);
-  }, [user]);
+  }, [address]);
 
   const handleAddFunds = async (goalId: string) => {
     if (!depositAmount || isDepositing) return;
@@ -114,7 +115,7 @@ export default function HomePage() {
           // 50% milestone achievement
           const newAchievement: Achievement = {
             achievementId: generateId(),
-            userId: user?.fid?.toString() || 'demo',
+            userId: address || 'demo',
             name: ACHIEVEMENT_TYPES.GOAL_50.name,
             description: ACHIEVEMENT_TYPES.GOAL_50.description,
             dateEarned: new Date(),
@@ -128,7 +129,7 @@ export default function HomePage() {
           // Goal completion achievement
           const newAchievement: Achievement = {
             achievementId: generateId(),
-            userId: user?.fid?.toString() || 'demo',
+            userId: address || 'demo',
             name: ACHIEVEMENT_TYPES.GOAL_COMPLETE.name,
             description: ACHIEVEMENT_TYPES.GOAL_COMPLETE.description,
             dateEarned: new Date(),
@@ -150,7 +151,7 @@ export default function HomePage() {
   const handleCreateGoal = (goalData: Partial<SavingsGoal>) => {
     const newGoal: SavingsGoal = {
       goalId: generateId(),
-      userId: user?.fid?.toString() || 'demo',
+      userId: address || 'demo',
       name: goalData.name || 'New Goal',
       targetAmount: goalData.targetAmount || 1000,
       currentAmount: 0,
@@ -166,7 +167,7 @@ export default function HomePage() {
   const handleCreateRule = (ruleData: Omit<SavingRule, 'ruleId' | 'userId'>) => {
     const newRule: SavingRule = {
       ruleId: generateId(),
-      userId: user?.fid?.toString() || 'demo',
+      userId: address || 'demo',
       ...ruleData,
     };
     
